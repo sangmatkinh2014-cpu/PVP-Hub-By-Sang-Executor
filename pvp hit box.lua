@@ -32,13 +32,23 @@ return function(opts)
 			return
 		end
 
-		root.Size = HITBOX_SIZE
-		root.CanCollide = false
-		if SHOW_VISUAL then
-			root.Transparency = 0.75
-			root.Color = Color3.fromRGB(255, 90, 90)
-			root.Material = Enum.Material.Neon
+		local function setRoot()
+			if not root or not root.Parent then return end
+			root.Size = HITBOX_SIZE
+			root.CanCollide = false
+			if SHOW_VISUAL then
+				root.Transparency = 0.75
+				root.Color = Color3.fromRGB(255, 90, 90)
+				root.Material = Enum.Material.Neon
+			end
 		end
+
+		setRoot()
+		root:GetPropertyChangedSignal("Size"):Connect(function()
+			if root.Parent and root.Size ~= HITBOX_SIZE then
+				root.Size = HITBOX_SIZE
+			end
+		end)
 	end
 
 	local function hook(player)
